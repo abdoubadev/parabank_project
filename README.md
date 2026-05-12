@@ -1,4 +1,4 @@
-# 🏦 ParaBank Testing Project - CORRIGÉ
+# 🏦 ParaBank Testing Projec
 
 Projet de tests BDD automatisés avec **Behave** et **Selenium** pour l'application **ParaBank**.
 
