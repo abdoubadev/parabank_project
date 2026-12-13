@@ -35,7 +35,7 @@ Ce chiffre correspond aux scénarios effectivement présents dans ce dépôt, et
 - `fusionner_PARABANK.py` : consolidation des résultats JSON.
 - `generer_rapport_PARABANK.py` : génération du rapport HTML.
 - `.github/workflows/` : configurations d'intégration continue.
-- `rapport.html` : exemple de rapport présent dans le dépôt.
+- [`rapport.html`](rapport.html) : exemple de rapport présent dans le dépôt.
 
 ## Installation et exécution
 
