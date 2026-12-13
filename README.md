@@ -1,206 +1,76 @@
-# 🏦 ParaBank Testing Projec
+# ParaBank — Automatisation des tests logiciels
 
-Projet de tests BDD automatisés avec **Behave** et **Selenium** pour l'application **ParaBank**.
+Projet de qualification logicielle de l'application bancaire de démonstration ParaBank, réalisé dans le cadre d'une formation de testeur logiciel. Il met en pratique une approche **BDD (Behavior-Driven Development)** avec Python, Behave et Selenium WebDriver.
 
----
+## Objectifs
 
-## ✅ **CORRECTIONS APPORTÉES**
+- Vérifier les parcours fonctionnels et les règles métier bancaires.
+- Automatiser les scénarios de non-régression.
+- Structurer les tests en Gherkin avec des étapes Python réutilisables.
+- Consolider les résultats dans des rapports JSON et HTML.
+- Intégrer l'exécution des tests dans une démarche CI/CD.
 
-### 🔧 Fichiers Corrigés
+## Périmètre du dépôt
 
-1. **environment.py** → **environment.py**
-   - ✅ Nom de fichier corrigé (était `environnement.py`)
-   - ✅ Contexte complet (username, password, base_url)
-   - ✅ Logs améliorés
+| Fichier Gherkin | Périmètre | Scénarios présents |
+| --- | --- | ---: |
+| `features/login.feature` | Connexion | 1 |
+| `features/open_account.feature` | Ouverture de comptes | 2 |
+| `features/bill_pay.feature` | Paiement de factures | 1 |
+| `features/cas_de_test_avances.feature` | Règles métier, cas limites et erreurs | 5 |
+| **Total** | | **9** |
 
-2. **login_steps.py**
-   - ✅ Ajout de la variante `que l'utilisateur...`
-   - ✅ Utilisation de `context.base_url`, `context.username`, `context.password`
-   - ✅ Waits explicites avec timeouts
-   - ✅ Logs descriptifs
+Ce chiffre correspond aux scénarios effectivement présents dans ce dépôt, et non à l'ensemble des cas de test du projet fil rouge.
 
-3. **open_account_steps.py**
-   - ✅ Ajout du step `given` pour la connexion
-   - ✅ Imports corrects des selectors
-   - ✅ Utilisation correcte de Select
-   - ✅ Gestion des erreurs
+## Technologies
 
-4. **bill_pay_steps.py**
-   - ✅ Nouvelle implémentation complète
-   - ✅ Given step pour la connexion
-   - ✅ Tous les champs de formulaire remplis
-   - ✅ Sélection du compte source
+**Python · Behave · Gherkin · Selenium WebDriver · Firefox · GitHub Actions · JSON · HTML**
 
-5. **common_steps.py**
-   - ✅ Fonctions corrigées et améliorées
-   - ✅ Gestion des exceptions
-   - ✅ Logs détaillés
-   - ✅ Timeouts paramétrables
+## Organisation
 
-6. **selectors.py**
-   - ✅ Tous les sélecteurs vérifiés et testés
-   - ✅ Commentaires organisés par zone
-   - ✅ XPath et locators optimisés
+- `features/` : scénarios fonctionnels.
+- `features/steps/` : implémentation Python des étapes.
+- `features/environment.py` : configuration de Firefox, cycle de vie du navigateur et URL de l'environnement de test.
+- `run_pipeline_PARABANK.py` : orchestration des suites et génération des rapports.
+- `fusionner_PARABANK.py` : consolidation des résultats JSON.
+- `generer_rapport_PARABANK.py` : génération du rapport HTML.
+- `.github/workflows/` : configurations d'intégration continue.
+- `rapport.html` : exemple de rapport présent dans le dépôt.
 
-7. **Fichiers .feature**
-   - ✅ `login.feature` - Syntaxe correcte
-   - ✅ `open_account.feature` - Typo corrigée ("successivement" → "succès")
-   - ✅ `bill_pay.feature` - Créé avec syntax correcte
+## Installation et exécution
 
-8. **behave.ini**
-   - ✅ Configuration complète
-   - ✅ Données utilisateur correctes
+Prérequis : Python, Firefox et une instance ParaBank locale dédiée aux tests, accessible à l'adresse `http://localhost:8080/parabank/index.htm`. WebDriver Manager gère GeckoDriver.
 
-9. **requirements.txt**
-   - ✅ Versions pinned pour la stabilité
-
----
-
-## 📁 **Structure du Projet**
-
-```
-parabank_project/
-├── features/
-│   ├── environment.py              ✅ Configuration
-│   ├── login.feature               ✅ Tests login
-│   ├── open_account.feature        ✅ Tests création compte
-│   ├── bill_pay.feature            ✅ Tests paiement
-│   └── steps/
-│       ├── __init__.py
-│       ├── selectors.py            ✅ Locators
-│       ├── common_steps.py         ✅ Fonctions communes
-│       ├── login_steps.py          ✅ Steps login
-│       ├── open_account_steps.py   ✅ Steps création compte
-│       └── bill_pay_steps.py       ✅ Steps paiement
-├── behave.ini                      ✅ Configuration Behave
-├── requirements.txt                ✅ Dépendances
-├── .gitignore                      ✅ Git config
-└── README.md                       ✅ Documentation
-```
-
----
-
-## 🚀 **Installation Rapide**
-
-### 1. Extraire et naviguer
-```cmd
-cd parabank_project
-```
-
-### 2. Créer l'environnement virtuel (optionnel)
-```cmd
+```bash
 python -m venv .venv
-.venv\Scripts\activate.bat
 ```
 
-### 3. Installer les dépendances
-```cmd
-pip install -r requirements.txt
-```
-
-### 4. Lancer ParaBank
-Assurez-vous que ParaBank est démarré sur `http://localhost:8080/parabank/`
-
-### 5. Exécuter les tests
-```cmd
-behave
-```
-
----
-
-## 📊 **Scénarios Implémentés**
-
-### ✅ **login.feature**
-- Connexion avec identifiants valides (john / demo)
-- Vérification de la page d'accueil
-
-### ✅ **open_account.feature**
-- Création de compte CHECKING
-- Création de compte SAVINGS
-- Sélection du compte source
-- Vérification du succès
-
-### ✅ **bill_pay.feature**
-- Remplissage du formulaire de paiement
-- Saisie de tous les champs obligatoires
-- Soumission du paiement
-- Vérification de la confirmation
-
----
-
-## 🔧 **Prérequis**
-
-- ✅ Python 3.8+
-- ✅ ParaBank démarré sur http://localhost:8080/parabank/
-- ✅ Chrome ou Chromium installé
-- ✅ Pas besoin de télécharger ChromeDriver (webdriver-manager)
-
----
-
-## 📝 **Commandes Utiles**
+Activer l'environnement virtuel, puis :
 
 ```bash
-# Lancer tous les tests
-behave
-
-# Lancer un fichier feature spécifique
-behave features/login.feature
-
-# Mode verbose
-behave -v
-
-# Rapport HTML
-behave -f html -o reports/report.html
-
-# Dry-run (affiche sans exécuter)
-behave --dry-run
-
-# Afficher les définitions des steps
-behave -d
+python -m pip install -r requirements.txt
+python -m behave features/login.feature
 ```
 
----
+Pour exécuter l'ensemble des suites et produire les rapports sur l'environnement local :
 
-## 🔍 **Points Clés de la Correction**
-
-1. **Contexte Behave** : Utilisation correcte de `context` pour partager les données
-2. **Waits Explicites** : Utilisation de `WebDriverWait` pour éviter les timeouts
-3. **Sélecteurs** : Tous les XPath et CSS testés et validés
-4. **Gestion des Erreurs** : Try/except avec logs détaillés
-5. **Logs** : Emojis et messages clairs pour faciliter le débogage
-6. **Steps Réutilisables** : Functions communes pour éviter la duplication
-
----
-
-## 🆘 **Dépannage**
-
-### ❌ "requirements.txt not found"
 ```bash
-cd C:\chemin\vers\parabank_project
-dir requirements.txt
+python run_pipeline_PARABANK.py
 ```
 
-### ❌ "ParaBank not reachable"
-- Vérifier que ParaBank est démarré
-- Vérifier l'URL : http://localhost:8080/parabank/
+Pour produire les rapports consolidés à partir des résultats JSON :
 
-### ❌ "ChromeDriver error"
 ```bash
-pip install --upgrade webdriver-manager
+python fusionner_PARABANK.py
+python generer_rapport_PARABANK.py
 ```
 
-### ❌ Timeout sur les éléments
-- Augmenter le timeout dans `common_steps.py`
-- Ou augmenter l'implicit_wait dans `environment.py`
+Utiliser uniquement des comptes fictifs et un environnement de test autorisé. Les rapports versionnés ne garantissent pas le résultat d'une nouvelle exécution ; la disponibilité de l'environnement et l'état des données de test influencent les résultats.
 
----
+## Portfolio et livrables QA
 
-## 📚 **Ressources**
+Le [portfolio QA ParaBank](https://abdoubadev.github.io/portfolio-QA/) complète le code avec la stratégie de tests, les cas manuels, la traçabilité Jira/Xray et la documentation des anomalies.
 
-- [Behave Documentation](https://behave.readthedocs.io/)
-- [Selenium Documentation](https://selenium.dev/)
-- [ParaBank Demo](http://parabank.parasoft.com/)
+## Auteur
 
----
-
-**Projet 100% fonctionnel et prêt à l'emploi ! ✅**
+**Abdou BA** — Test logiciel, automatisation QA, développement et cybersécurité.
